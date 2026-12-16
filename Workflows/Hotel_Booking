@@ -1,0 +1,137 @@
+{
+  "name": "HotelBooking",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Book Your Room",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "what is your name?"
+            },
+            {
+              "fieldLabel": "what type of rooms you want?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "single room"
+                  },
+                  {
+                    "option": "double room"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5459da42-14eb-4fd2-bdfb-38b0d7d35ebf",
+      "name": "On form submission",
+      "webhookId": "YOUR_WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "YOUR_VALUE",
+          "mode": "list",
+          "cachedResultName": "CACHED_RESULT_NAME",
+          "cachedResultUrl": "YOUR_CACHED_RESULT_URL"
+        },
+        "table": {
+          "__rl": true,
+          "value": "YOUR_VALUE",
+          "mode": "list",
+          "cachedResultName": "CACHED_RESULT_NAME",
+          "cachedResultUrl": "YOUR_CACHED_RESULT_URL"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "RoomType": "={{ $json['what type of rooms you want?'] }}",
+            "Name": "={{ $json['what is your name?'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "RoomType",
+              "displayName": "RoomType",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "556bc891-36c3-4f93-adc6-9c32e8e215dc",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "YOUR_ID",
+          "name": "YOUR_NAME"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "edc03372-43da-42b7-bd6a-ccab1100b764",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "YOUR_INSTANCE_ID"
+  },
+  "nodeGroups": [],
+  "id": "wLMjXyzIuNvuCr6Y",
+  "tags": []
+}
